@@ -45,6 +45,7 @@ Obesity = "Prevalence of BMI > 2SD (obesity)"
 Thinness = "Prevalence of BMI < -2SD (thinness)"
 country = "Country/Region/World"
 
+#calculation for outliers and quantiles for obesity and thinness 
 
 
 print(df['Year'].min())
@@ -53,6 +54,41 @@ print(df['Year'].max())
 
 
 print(df.shape)
+
+#outlier calculations
+def calculate_outliers(data, column, name):
+    values = data[column].dropna()
+    Q1 = values.quantile(0.25)
+    Q3 = values.quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - (1.5 * IQR)
+    upper_bound = Q3 + (1.5 * IQR)
+
+    outliers = data[
+        (data[column] < lower_bound) |
+        (data[column] > upper_bound)
+    ].copy()
+
+    print(
+        outliers[
+            [
+                "Country/Region/World",
+                "Year",
+                "Sex",
+                column
+            ]
+        ].to_string(index=False)
+    )
+
+    # Save outliers to CSV
+    outliers.to_csv(
+        "charts/" + name.lower() + "_outliers.csv",
+        index=False
+    )
+
+    return outliers
 
 
 #Figures 
@@ -79,3 +115,108 @@ plt.grid(alpha=0.3)
 plt.tight_layout()
 plt.savefig("charts/obesity_trends.png", dpi =300, bbox_inches='tight')
 plt.close()
+
+# Chart 2
+
+plt.figure(figsize=(8, 6))
+
+sns.boxplot(
+    data=caribbean_df,
+    x="Sex",
+    y="Obesity (%)"
+)
+
+plt.title("Obesity Prevalence Distribution by Sex")
+plt.xlabel("Sex")
+plt.ylabel("Obesity Prevalence (%)")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig("charts/obesity_by_sex.png", dpi =300, bbox_inches='tight')
+plt.close()
+
+ # Chart 3
+Obesity_Country = (
+    caribbean_df.groupby(country)["Obesity (%)"]
+    .mean()
+    .sort_values(ascending=False)
+    .reset_index()
+)
+
+plt.figure(figsize=(12, 8))
+
+sns.barplot(
+    data=Obesity_Country,
+    x="Obesity (%)",
+    y=country
+)
+
+plt.title("Average Obesity Prevalence by Caribbean Country")
+plt.xlabel("Average Obesity Prevalence (%)")
+plt.ylabel("Country")
+plt.savefig("charts/obesity_by_country.png", dpi =300, bbox_inches='tight')
+plt.close()
+
+ # chart 4
+
+plt.figure(figsize=(12, 6))
+
+sns.lineplot(
+    data=caribbean_df,
+    x="Year",
+    y="Thinness (%)",
+    hue="Sex",
+    estimator="mean",
+    errorbar=None
+)
+
+plt.title("Thinness Prevalence in the Caribbean (1980-2024)")
+plt.xlabel("Year")
+plt.ylabel("Thinness Prevalence (%)")
+plt.legend(title="Sex")
+plt.grid(alpha=0.3)
+plt.tight_layout()
+plt.savefig("charts/thinness_trends.png", dpi =300, bbox_inches='tight')
+plt.close()
+
+ # Chart 5
+
+plt.figure(figsize=(8, 6))
+
+sns.boxplot(
+    data=caribbean_df,
+    x="Sex",
+    y="Thinness (%)"
+)
+
+plt.title("Thinness Prevalence Distribution by Sex")
+plt.xlabel("Sex")
+plt.ylabel("Thinness Prevalence (%)")
+plt.grid(axis="y", alpha=0.3)
+plt.tight_layout()
+plt.savefig("charts/thinness_by_sex.png", dpi =300, bbox_inches='tight')
+plt.close()
+
+ # Chart 6
+
+thinness_country = (
+    caribbean_df.groupby(country)["Thinness (%)"]
+    .mean()
+    .sort_values(ascending=False)
+    .reset_index()
+)
+
+plt.figure(figsize=(12, 8))
+
+sns.barplot(
+    data=thinness_country,
+    x="Thinness (%)",
+    y=country
+)
+
+plt.title("Average Thinness Prevalence by Caribbean Country")
+plt.xlabel("Average Thinness Prevalence (%)")
+plt.ylabel("Country")
+plt.tight_layout()
+plt.savefig("charts/thinness_by_country.png", dpi =300, bbox_inches='tight')
+plt.close()
+
