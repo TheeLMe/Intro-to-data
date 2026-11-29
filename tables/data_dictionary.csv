@@ -1,0 +1,20 @@
+column,type,meaning,units,used_in_analysis
+Year,integer,Calendar year of the estimate (1980 to 2024),year,Yes: predictor
+Sex,text,Boys or Girls,category,Yes: predictor
+Country/Region/World,text,Country name (16 Caribbean countries),category,Yes: predictor
+ISO,text,Three-letter country code,category,No: repeats the country name
+Prevalence of BMI < -2SD (thinness),decimal (0 to 1),Share of children and adolescents aged 5-19 more than 2 SD below the reference BMI (thinness),proportion,Yes: outcome
+Prevalence of BMI < -2SD (thinness) lower 95% uncertainty interval,decimal (0 to 1),Lower end of the 95% uncertainty interval for the row above,proportion,Used to judge uncertainty
+Prevalence of BMI < -2SD (thinness) upper 95% uncertainty interval,decimal (0 to 1),Upper end of the 95% uncertainty interval for the row above,proportion,Used to judge uncertainty
+Prevalence of BMI > 2SD (obesity),decimal (0 to 1),Share of children and adolescents aged 5-19 more than 2 SD above the reference BMI (obesity),proportion,Yes: outcome
+Prevalence of BMI > 2SD (obesity) lower 95% uncertainty interval,decimal (0 to 1),Lower end of the 95% uncertainty interval for the row above,proportion,Used to judge uncertainty
+Prevalence of BMI > 2SD (obesity) upper 95% uncertainty interval,decimal (0 to 1),Upper end of the 95% uncertainty interval for the row above,proportion,Used to judge uncertainty
+Prevalence of -2SD ≤ BMI < -1SD,decimal (0 to 1),Share between 2 and 1 SD below the reference BMI,proportion,No
+Prevalence of -2SD ≤ BMI < -1SD lower 95% uncertainty interval,decimal (0 to 1),Lower end of the 95% uncertainty interval for the row above,proportion,No
+Prevalence of -2SD ≤ BMI < -1SD upper 95% uncertainty interval,decimal (0 to 1),Upper end of the 95% uncertainty interval for the row above,proportion,No
+Prevalence of -1SD ≤ BMI ≤ 1SD,decimal (0 to 1),Share within 1 SD of the reference BMI,proportion,No
+Prevalence of -1SD ≤ BMI ≤ 1SD lower 95% uncertainty interval,decimal (0 to 1),Lower end of the 95% uncertainty interval for the row above,proportion,No
+Prevalence of -1SD ≤ BMI ≤ 1SD upper 95% uncertainty interval,decimal (0 to 1),Upper end of the 95% uncertainty interval for the row above,proportion,No
+Prevalence of 1SD < BMI ≤ 2SD,decimal (0 to 1),Share between 1 and 2 SD above the reference BMI,proportion,No
+Prevalence of 1SD < BMI ≤ 2SD lower 95% uncertainty interval,decimal (0 to 1),Lower end of the 95% uncertainty interval for the row above,proportion,No
+Prevalence of 1SD < BMI ≤ 2SD upper 95% uncertainty interval,decimal (0 to 1),Upper end of the 95% uncertainty interval for the row above,proportion,No
