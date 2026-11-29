@@ -55,6 +55,41 @@ print(df['Year'].max())
 
 print(df.shape)
 
+#outlier calculations
+def calculate_outliers(data, column, name):
+    values = data[column].dropna()
+    Q1 = values.quantile(0.25)
+    Q3 = values.quantile(0.75)
+
+    IQR = Q3 - Q1
+
+    lower_bound = Q1 - (1.5 * IQR)
+    upper_bound = Q3 + (1.5 * IQR)
+
+    outliers = data[
+        (data[column] < lower_bound) |
+        (data[column] > upper_bound)
+    ].copy()
+
+    print(
+        outliers[
+            [
+                "Country/Region/World",
+                "Year",
+                "Sex",
+                column
+            ]
+        ].to_string(index=False)
+    )
+
+    # Save outliers to CSV
+    outliers.to_csv(
+        "charts/" + name.lower() + "_outliers.csv",
+        index=False
+    )
+
+    return outliers
+
 
 #Figures 
 os.makedirs('charts', exist_ok=True)
