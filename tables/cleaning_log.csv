@@ -1,0 +1,11 @@
+issue,what we found,what we did,why
+Filtering to the Caribbean,"Global file has 18,000 rows; the Caribbean subset has 1,440 rows and 19 columns (as stated in the proposal; the filter was applied before this notebook)",Started from the filtered file,The question is about the Caribbean
+Missing values,0 missing values,None needed,Nothing to impute or drop
+Duplicate rows,0 duplicates,None needed,Each country-sex-year appears once
+Balance across series,Every one of the 32 country-sex series has 45 years (1980 to 2024),None needed,No country or sex has fewer observations than another
+Internal consistency,The five BMI categories sum to 100% in every row; 0 estimates fall outside their own 95% interval; 0 values outside 0 to 1,None needed,Shows the file was not corrupted
+Column names,Original names are long (e.g. Prevalence of BMI > 2SD (obesity)),"Renamed to year, sex, country, thin, obese",Shorter names are easier to use in the code
+Columns kept,19 columns,"Kept year, sex, country, thin, obese for the regression; the raw file keeps the intervals for the uncertainty checks",The regression only uses these five; the other BMI bands and ISO add no new information about the two outcomes
+Units,Prevalence stored as proportions (0 to 1),Multiplied thin and obese by 100,"Percent is easier to read, and coefficients are in percentage points"
+Order,Rows not in time order within country,"Sorted by country, sex, year",The lag check in the independence section needs each series in year order
+Outliers,"Obesity: 7 values above the IQR fence, all Bahamas girls in 2018 to 2024, the highest-obesity series and still rising. Thinness: 79 values above the fence, all in Guyana boys and Trinidad and Tobago boys and girls, countries with high thinness from the start. The largest one-year change is 0.78 points for obesity and 0.22 for thinness, close to the typical size",Kept all rows,"The flagged values are persistent features of particular series, not isolated spikes. The series are smooth modelled estimates with no sign of entry errors, so removing the values would delete real high-prevalence cases"
